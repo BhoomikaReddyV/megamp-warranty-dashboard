@@ -1,0 +1,56 @@
+MEGAMP BATTERY WARRANTY CLAIMS DASHBOARD — PROJECT NOTES & AI DISCLOSURE
+========================================================================
+
+1. Future Enhancements (With More Time)
+--------------------------------------
+If this dashboard were extended beyond the standalone prototype phase into
+full production use, the following enhancements would be prioritized:
+
+- LocalStorage & REST API Persistence:
+  Persist claim updates locally via `localStorage` as an offline fallback and
+  sync directly with a REST backend (PostgreSQL + FastAPI / Node.js) so state
+  survives page reloads and is shared across service centers.
+
+- Claim Detail Drawer with Battery Telemetry & Photo Uploads:
+  Clicking a claim row would open a slide-over inspection drawer displaying
+  measured open-circuit voltage (OCV), internal resistance, cycle count, BMS
+  fault codes, and uploaded physical inspection photos stored in cloud object
+  storage (e.g., Azure Blob Storage / S3).
+
+- Per-Claim Audit Trail History:
+  Display a chronological timeline inside the detail drawer backed by the
+  `claim_history` table (who moved the claim, timestamp, status diff, and
+  QA diagnostic notes).
+
+- CSV / PDF Export for Service Centers:
+  One-click filtered export (CSV for spreadsheet reconciliation and formatted
+  PDF RMA slips) so regional hubs can attach physical labels to returned packs.
+
+- Server-Side Pagination, Sorting & Date-Range Filtering:
+  Column sorting (by Date, Claim No, City, Model) and cursor/page-based
+  pagination to handle tens of thousands of warranty records smoothly.
+
+- JWT Authentication & Role-Based Access Control (RBAC):
+  Login flow issuing signed JWTs so Support Agents, QA Engineers, and Service
+  Managers only see and trigger actions permitted for their role.
+
+
+2. AI Tools Used & Human Review Disclosure
+------------------------------------------
+- Tooling Used:
+  Used Antigravity (AI IDE) to:
+  1. Scaffold the single-file HTML/CSS/vanilla JS dashboard (`index.html`),
+     including the responsive layout, KPI summary cards, search/filter logic,
+     and warranty lifecycle state machine.
+  2. Generate the 15 realistic sample battery warranty records across Indian
+     cities and Megamp battery models matching the required JSON schema.
+  3. Draft and format the HTML print template and embedded SVG architecture
+     diagram used to generate the strict 1-page `proposal.pdf`.
+
+- Manual Review & Verification:
+  All generated code, dataset records, workflow transitions, and PDF layout
+  were reviewed and tested end-to-end: verified `index.html` opens cleanly via
+  `file://` with zero console errors, confirmed all 15 claims render, verified
+  combined search + status filtering, tested `New -> Inspection -> Approved /
+  Rejected` transitions and `Reset Demo Data`, and verified `proposal.pdf`
+  renders as a single balanced page.
